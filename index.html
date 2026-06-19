@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Password Generator Pro</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container {
+      background: #1e293b;
+      padding: 30px;
+      border-radius: 15px;
+      text-align: center;
+      width: 380px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    }
+
+    h2 {
+      margin-bottom: 20px;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 10px;
+      font-size: 14px;
+      border: none;
+      border-radius: 8px;
+      margin-bottom: 15px;
+      text-align: center;
+    }
+
+    .range-box {
+      margin: 10px 0;
+    }
+
+    input[type="range"] {
+      width: 100%;
+    }
+
+    .options {
+      text-align: left;
+      margin: 10px 0;
+    }
+
+    button {
+      padding: 10px 15px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      margin: 5px;
+      background: #3b82f6;
+      color: white;
+      font-weight: bold;
+    }
+
+    button:hover {
+      background: #2563eb;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h2>🔐 Password Generator</h2>
+
+  <input type="text" id="password" readonly>
+
+  <div class="range-box">
+    Length: <span id="lengthValue">32</span>
+    <input type="range" min="8" max="64" value="32" id="length">
+  </div>
+
+  <div class="options">
+    <label><input type="checkbox" id="uppercase" checked> Uppercase</label><br>
+    <label><input type="checkbox" id="lowercase" checked> Lowercase</label><br>
+    <label><input type="checkbox" id="numbers" checked> Numbers</label><br>
+    <label><input type="checkbox" id="symbols" checked> Symbols</label>
+  </div>
+
+  <button onclick="generatePassword()">Generate</button>
+  <button onclick="copyPassword()">Copy</button>
+</div>
+
+<script>
+  const lengthSlider = document.getElementById("length");
+  const lengthValue = document.getElementById("lengthValue");
+
+  lengthSlider.addEventListener("input", () => {
+    lengthValue.textContent = lengthSlider.value;
+  });
+
+  function generatePassword() {
+    const length = lengthSlider.value;
+
+    const upper = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+    const lower = "abcdefghijklmnopqrstuvwxyz";
+    const number = "0123456789";
+    const symbol = "!@#$%^&*()_+";
+
+    let chars = "";
+
+    if (document.getElementById("uppercase").checked) chars += upper;
+    if (document.getElementById("lowercase").checked) chars += lower;
+    if (document.getElementById("numbers").checked) chars += number;
+    if (document.getElementById("symbols").checked) chars += symbol;
+
+    if (chars === "") {
+      alert("Select at least one option!");
+      return;
+    }
+
+    let password = "";
+    for (let i = 0; i < length; i++) {
+      const randomIndex = Math.floor(Math.random() * chars.length);
+      password += chars[randomIndex];
+    }
+
+    document.getElementById("password").value = password;
+  }
+
+  function copyPassword() {
+    const passwordField = document.getElementById("password");
+    passwordField.select();
+    document.execCommand("copy");
+    alert("Password Copied!");
+  }
+</script>
+
+</body>
+</html>
